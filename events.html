@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Мероприятия — IT Campus</title>
+    <meta name="description" content="Афиша хакатонов, мастер-классов и соревнований для студентов IT Campus.">
+
+    <!-- Open Graph: как выглядит ссылка в соцсетях -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Мероприятия — IT Campus">
+    <meta property="og:description" content="Афиша хакатонов, мастер-классов и соревнований для студентов IT Campus.">
+    <meta property="og:locale" content="ru_RU">
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <!-- Bootstrap CSS и иконки -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Собственные стили -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-campus sticky-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-code-slash me-2"></i>IT Campus</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                    aria-controls="navMenu" aria-expanded="false" aria-label="Открыть меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="events.html" aria-current="page">Мероприятия</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">О проекте</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-sm btn-outline-light" id="themeToggle" type="button" aria-label="Сменить тему">
+                            <i class="bi bi-moon-stars"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="fw-bold mb-2">Мероприятия</h1>
+        <p class="text-body-secondary mb-4">Выбери тип мероприятия и запишись одним нажатием.</p>
+
+        <div class="btn-group mb-4 flex-wrap" role="group" aria-label="Фильтр мероприятий">
+            <button type="button" class="btn btn-outline-primary active js-filter" data-filter="all">Все</button>
+            <button type="button" class="btn btn-outline-primary js-filter" data-filter="hackathon">Хакатоны</button>
+            <button type="button" class="btn btn-outline-primary js-filter" data-filter="workshop">Мастер-классы</button>
+            <button type="button" class="btn btn-outline-primary js-filter" data-filter="contest">Соревнования</button>
+        </div>
+
+        <div class="row g-4" id="eventsList">
+            <div class="col-md-6 col-lg-4 event-item" data-category="hackathon">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/event-hackathon.svg" class="card-img-top" alt="Хакатон «Code Night»">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-primary align-self-start mb-2">Хакатон</span>
+                        <h3 class="h5 card-title">Хакатон «Code Night»</h3>
+                        <p class="card-text">24 часа на создание веб-проекта в команде. Менторы, пицца и призы.</p>
+                        <ul class="list-unstyled small text-body-secondary mt-auto mb-3">
+                            <li><i class="bi bi-calendar-event me-2"></i>20 февраля 2027</li>
+                            <li><i class="bi bi-geo-alt me-2"></i>Главный зал</li>
+                        </ul>
+                        <button class="btn btn-primary js-register" type="button" data-title="Хакатон «Code Night»">Записаться</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 event-item" data-category="workshop">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/event-workshop.svg" class="card-img-top" alt="Мастер-класс: Git и GitHub">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-success align-self-start mb-2">Мастер-класс</span>
+                        <h3 class="h5 card-title">Мастер-класс: Git и GitHub</h3>
+                        <p class="card-text">Учимся хранить код в репозитории и публиковать сайт через GitHub Pages.</p>
+                        <ul class="list-unstyled small text-body-secondary mt-auto mb-3">
+                            <li><i class="bi bi-calendar-event me-2"></i>5 марта 2027</li>
+                            <li><i class="bi bi-geo-alt me-2"></i>Аудитория 214</li>
+                        </ul>
+                        <button class="btn btn-primary js-register" type="button" data-title="Мастер-класс: Git и GitHub">Записаться</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 event-item" data-category="contest">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/event-contest.svg" class="card-img-top" alt="Соревнование по веб-дизайну">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-warning text-dark align-self-start mb-2">Соревнование</span>
+                        <h3 class="h5 card-title">Соревнование по веб-дизайну</h3>
+                        <p class="card-text">Сверстай страницу по макету быстрее и точнее соперников.</p>
+                        <ul class="list-unstyled small text-body-secondary mt-auto mb-3">
+                            <li><i class="bi bi-calendar-event me-2"></i>18 марта 2027</li>
+                            <li><i class="bi bi-geo-alt me-2"></i>Коворкинг</li>
+                        </ul>
+                        <button class="btn btn-primary js-register" type="button" data-title="Соревнование по веб-дизайну">Записаться</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 event-item" data-category="workshop">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/event-workshop.svg" class="card-img-top" alt="Мастер-класс: Bootstrap с нуля">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-success align-self-start mb-2">Мастер-класс</span>
+                        <h3 class="h5 card-title">Мастер-класс: Bootstrap с нуля</h3>
+                        <p class="card-text">Сетка, компоненты и адаптивность: собираем лендинг за два часа.</p>
+                        <ul class="list-unstyled small text-body-secondary mt-auto mb-3">
+                            <li><i class="bi bi-calendar-event me-2"></i>2 апреля 2027</li>
+                            <li><i class="bi bi-geo-alt me-2"></i>Аудитория 108</li>
+                        </ul>
+                        <button class="btn btn-primary js-register" type="button" data-title="Мастер-класс: Bootstrap с нуля">Записаться</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 event-item" data-category="hackathon">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/event-hackathon.svg" class="card-img-top" alt="Хакатон «Frontend Sprint»">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-primary align-self-start mb-2">Хакатон</span>
+                        <h3 class="h5 card-title">Хакатон «Frontend Sprint»</h3>
+                        <p class="card-text">Командный спринт: интерфейс для реального заказчика за один день.</p>
+                        <ul class="list-unstyled small text-body-secondary mt-auto mb-3">
+                            <li><i class="bi bi-calendar-event me-2"></i>16 апреля 2027</li>
+                            <li><i class="bi bi-geo-alt me-2"></i>Главный зал</li>
+                        </ul>
+                        <button class="btn btn-primary js-register" type="button" data-title="Хакатон «Frontend Sprint»">Записаться</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 event-item" data-category="contest">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/event-contest.svg" class="card-img-top" alt="Конкурс портфолио">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-warning text-dark align-self-start mb-2">Соревнование</span>
+                        <h3 class="h5 card-title">Конкурс портфолио</h3>
+                        <p class="card-text">Покажи свои лучшие работы жюри и получи обратную связь от профессионалов.</p>
+                        <ul class="list-unstyled small text-body-secondary mt-auto mb-3">
+                            <li><i class="bi bi-calendar-event me-2"></i>30 апреля 2027</li>
+                            <li><i class="bi bi-geo-alt me-2"></i>Актовый зал</li>
+                        </ul>
+                        <button class="btn btn-primary js-register" type="button" data-title="Конкурс портфолио">Записаться</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-campus text-white py-4 mt-5">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <span><i class="bi bi-code-slash me-2"></i>IT Campus &copy; 2026</span>
+            <span class="small text-white-50">Учебный проект по дисциплине «Веб-дизайн»</span>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS (меню-бургер, уведомления, тосты) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Собственный скрипт -->
+    <script src="js/script.js"></script>
+</body>
+</html>

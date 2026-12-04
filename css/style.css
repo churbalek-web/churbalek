@@ -1,0 +1,53 @@
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* Тёмный фон для меню и футера */
+.bg-campus {
+  background-color: #14213d;
+}
+
+/* Синий баннер */
+.hero {
+  background-color: #2f55d4;
+}
+
+.hero-text {
+  max-width: 640px;
+}
+
+/* Карточки мероприятий */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Активный пункт меню */
+.navbar .nav-link.active {
+  font-weight: bold;
+  border-bottom: 2px solid #fff;
+}
+
+/* Тёмная тема: тёмные карточки не должны быть слишком яркими */
+[data-bs-theme="dark"] .card-img-top {
+  opacity: 0.9;
+}
+
+/* Адаптивность: на телефонах кнопки фильтра на всю ширину */
+@media (max-width: 576px) {
+  .btn-group {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
